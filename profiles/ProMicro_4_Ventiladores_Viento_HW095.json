@@ -1,0 +1,54 @@
+{
+  "arduinos": [
+    {
+      "name": "Pro Micro 4 Ventiladores HW-095",
+      "port": "COM1",
+      "protocol": "KV",
+      "channels": [
+        {
+          "channel": "M1",
+          "type": "Ventilador / Motor HW-095 (L298N)",
+          "var": "Viento Frontal — Vel.+Dir. (km/h)",
+          "pins": "5,7,8",
+          "min": 0.0,
+          "max": 500.0,
+          "power_pct": 50.0,
+          "invert": false
+        },
+        {
+          "channel": "M2",
+          "type": "Ventilador / Motor HW-095 (L298N)",
+          "var": "Viento Derecha — Vel.+Dir. (km/h)",
+          "pins": "6,4,2",
+          "min": 0.0,
+          "max": 500.0,
+          "power_pct": 50.0,
+          "invert": false
+        },
+        {
+          "channel": "M3",
+          "type": "Ventilador / Motor HW-095 (L298N)",
+          "var": "Viento Trasero — Vel.+Dir. (km/h)",
+          "pins": "3,14,15",
+          "min": 0.0,
+          "max": 500.0,
+          "power_pct": 50.0,
+          "invert": false
+        },
+        {
+          "channel": "M4",
+          "type": "Ventilador / Motor HW-095 (L298N)",
+          "var": "Viento Izquierda — Vel.+Dir. (km/h)",
+          "pins": "9,16,10",
+          "min": 0.0,
+          "max": 500.0,
+          "power_pct": 50.0,
+          "invert": false
+        }
+      ]
+    }
+  ],
+  "button_map": {},
+  "active_profile": "ProMicro_4_Ventiladores_Viento_HW095",
+  "btn_led_map": {}
+}

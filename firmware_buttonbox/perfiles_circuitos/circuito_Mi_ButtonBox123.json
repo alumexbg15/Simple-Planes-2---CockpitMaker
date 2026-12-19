@@ -1,0 +1,98 @@
+#include <Joystick.h>
+
+// Joystick HID con 32 botones y ejes X, Y, Rx, Ry habilitados
+Joystick_ Joystick(
+  JOYSTICK_DEFAULT_REPORT_ID,
+  JOYSTICK_TYPE_JOYSTICK,
+  32, 0,
+  true, true, false,
+  true, true, false
+);
+
+// Pines analógicos para los 4 sliders (A0 - A3)
+const int PINES_SLIDERS[4] = {A0, A1, A2, A3};
+
+// Pines digitales de ejemplo para botones / entradas (ajusta según tu circuito)
+const int PINES_BOTONES[] = {4, 7, 8};
+const int NUM_BOTONES = sizeof(PINES_BOTONES) / sizeof(PINES_BOTONES[0]);
+
+// Umbral mínimo de cambio para evitar ruido en los sliders (0..1023)
+const int UMBRAL_SLIDER = 2;
+
+// Intervalo de envío de telemetría por Serial en milisegundos
+const unsigned long INTERVALO_SERIAL_MS = 8;
+
+int ultimoValorSlider[4] = {-100, -100, -100, -100};
+int estadoSliderActual[4] = {0, 0, 0, 0};
+int estadoBotonActual[3] = {0, 0, 0};
+
+unsigned long ultimoEnvioSerial = 0;
+
+void setup() {
+  Serial.begin(115200);
+  Joystick.begin();
+
+  Joystick.setXAxisRange(0, 1023);
+  Joystick.setYAxisRange(0, 1023);
+  Joystick.setRxAxisRange(0, 1023);
+  Joystick.setRyAxisRange(0, 1023);
+
+  for (int i = 0; i < NUM_BOTONES; i++) {
+    pinMode(PINES_BOTONES[i], INPUT_PULLUP);
+  }
+}
+
+void actualizarSliders() {
+  for (int i = 0; i < 4; i++) {
+    int lectura = analogRead(PINES_SLIDERS[i]);
+    if (abs(lectura - ultimoValorSlider[i]) >= UMBRAL_SLIDER || ultimoValorSlider[i] < 0) {
+      ultimoValorSlider[i] = lectura;
+      estadoSliderActual[i] = lectura;
+
+      switch (i) {
+        case 0: Joystick.setXAxis(lectura); break;
+        case 1: Joystick.setYAxis(lectura); break;
+        case 2: Joystick.setRxAxis(lectura); break;
+        case 3: Joystick.setRyAxis(lectura); break;
+      }
+    }
+  }
+}
+
+void actualizarBotones() {
+  for (int i = 0; i < NUM_BOTONES; i++) {
+    // INPUT_PULLUP: LOW significa pulsado
+    int pulsado = (digitalRead(PINES_BOTONES[i]) == LOW) ? 1 : 0;
+    if (pulsado != estadoBotonActual[i]) {
+      estadoBotonActual[i] = pulsado;
+      Joystick.setButton(i, pulsado);
+    }
+  }
+}
+
+void enviarTelemetriaSerial() {
+  unsigned long ahora = millis();
+  if (ahora - ultimoEnvioSerial >= INTERVALO_SERIAL_MS) {
+    ultimoEnvioSerial = ahora;
+
+    Serial.print("DATA:");
+    Serial.print(estadoSliderActual[0]); Serial.print(",");
+    Serial.print(estadoSliderActual[1]); Serial.print(",");
+    Serial.print(estadoSliderActual[2]); Serial.print(",");
+    Serial.print(estadoSliderActual[3]); Serial.print(",");
+
+    for (int i = 0; i < NUM_BOTONES; i++) {
+      Serial.print(estadoBotonActual[i]);
+      if (i < NUM_BOTONES - 1) {
+        Serial.print(",");
+      }
+    }
+    Serial.println();
+  }
+}
+
+void loop() {
+  actualizarBotones();
+  actualizarSliders();
+  enviarTelemetriaSerial();
+}

@@ -1,0 +1,18 @@
+{
+    "Slider_1": {
+        "modo": "-1_a_1",
+        "nombre": "Eje Direcci\u00f3n (X)"
+    },
+    "Slider_2": {
+        "modo": "0_a_1",
+        "nombre": "Eje Altura (Y)"
+    },
+    "Slider_3": {
+        "modo": "0_a_1",
+        "nombre": "Acelerador (Rx)"
+    },
+    "Slider_4": {
+        "modo": "0_a_1",
+        "nombre": "Freno (Ry)"
+    }
+}

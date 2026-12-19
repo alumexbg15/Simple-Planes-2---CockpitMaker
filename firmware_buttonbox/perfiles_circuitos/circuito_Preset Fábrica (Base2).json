@@ -1,0 +1,117 @@
+[
+    {
+        "pin": "Pin A0",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin A1",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin A2",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin A3",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin A4",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin A5",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 0 (RX)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 1 (TX)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 2 (SDA / INT1)",
+        "activo": true,
+        "funcion": "Bot\u00f3n 1"
+    },
+    {
+        "pin": "Pin 3 (SCL / INT0)",
+        "activo": true,
+        "funcion": "Bot\u00f3n 2"
+    },
+    {
+        "pin": "Pin 4",
+        "activo": true,
+        "funcion": "Bot\u00f3n 3"
+    },
+    {
+        "pin": "Pin 5 (PWM)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 6 (PWM)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 7 (INT4)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 8",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 9 (PWM)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 10 (PWM)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 11 (PWM)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 12",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 13 (LED)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 14 (MISO ICSP)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 15 (SCK ICSP)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 16 (MOSI ICSP)",
+        "activo": false,
+        "funcion": "Libre"
+    }
+]

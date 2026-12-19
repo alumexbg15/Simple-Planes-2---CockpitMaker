@@ -1,0 +1,14 @@
+{
+    "Slider_1": {
+        "nombre": "Eje 1 (A0)"
+    },
+    "Slider_2": {
+        "nombre": "Eje 2 (A1)"
+    },
+    "Slider_3": {
+        "nombre": "Eje 3 (A2)"
+    },
+    "Slider_4": {
+        "nombre": "Eje 4 (A3)"
+    }
+}

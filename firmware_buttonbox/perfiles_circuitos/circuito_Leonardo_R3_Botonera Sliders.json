@@ -1,0 +1,117 @@
+[
+    {
+        "pin": "Pin A0",
+        "activo": true,
+        "funcion": "Slider 2 (Eje Y)"
+    },
+    {
+        "pin": "Pin A1",
+        "activo": true,
+        "funcion": "Slider 1 (Eje X)"
+    },
+    {
+        "pin": "Pin A2",
+        "activo": true,
+        "funcion": "Slider 3 (Rx)"
+    },
+    {
+        "pin": "Pin A3",
+        "activo": true,
+        "funcion": "Slider 4 (Ry)"
+    },
+    {
+        "pin": "Pin A4",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin A5",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 0 (RX)",
+        "activo": true,
+        "funcion": "Encoder 1 A"
+    },
+    {
+        "pin": "Pin 1 (TX)",
+        "activo": true,
+        "funcion": "Encoder 1 B"
+    },
+    {
+        "pin": "Pin 2 (SDA / INT1)",
+        "activo": true,
+        "funcion": "Encoder 2 A"
+    },
+    {
+        "pin": "Pin 3 (SCL / INT0)",
+        "activo": true,
+        "funcion": "Encoder 2 B"
+    },
+    {
+        "pin": "Pin 4",
+        "activo": true,
+        "funcion": "Encoder 3 A"
+    },
+    {
+        "pin": "Pin 5 (PWM)",
+        "activo": true,
+        "funcion": "Encoder 3 B"
+    },
+    {
+        "pin": "Pin 6 (PWM)",
+        "activo": true,
+        "funcion": "Encoder 4 A"
+    },
+    {
+        "pin": "Pin 7 (INT4)",
+        "activo": true,
+        "funcion": "Encoder 4 B"
+    },
+    {
+        "pin": "Pin 8",
+        "activo": true,
+        "funcion": "Encoder 5 A"
+    },
+    {
+        "pin": "Pin 9 (PWM)",
+        "activo": true,
+        "funcion": "Encoder 5 B"
+    },
+    {
+        "pin": "Pin 10 (PWM)",
+        "activo": true,
+        "funcion": "Encoder 6 A"
+    },
+    {
+        "pin": "Pin 11 (PWM)",
+        "activo": true,
+        "funcion": "Encoder 6 B"
+    },
+    {
+        "pin": "Pin 12",
+        "activo": true,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 13 (LED)",
+        "activo": true,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 14 (MISO ICSP)",
+        "activo": true,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 15 (SCK ICSP)",
+        "activo": true,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 16 (MOSI ICSP)",
+        "activo": true,
+        "funcion": "Libre"
+    }
+]

@@ -1,0 +1,125 @@
+{
+  "arduinos": [
+    {
+      "name": "ESP32-S3 TFT + 13Btn + LED",
+      "port": "COM27",
+      "protocol": "KV",
+      "channels": [
+        {
+          "channel": "T1",
+          "type": "Pantalla TFT — Mapa Navegación",
+          "var": "Altitud AGL (m)",
+          "pins": "12,11,10,9,8,7",
+          "min": 0.0,
+          "max": 0.0,
+          "invert": false
+        },
+        {
+          "channel": "L1",
+          "type": "Tira LED (WS2812)",
+          "var": "Velocidad (km/h)",
+          "pins": "4",
+          "min": 50.0,
+          "max": 13.0,
+          "invert": false
+        }
+      ]
+    },
+    {
+      "name": "Pantallas digitos",
+      "port": "COM28",
+      "protocol": "KV",
+      "channels": [
+        {
+          "channel": "D1",
+          "type": "Pantalla TM1637 (6 dígitos)",
+          "var": "Altitud AGL (m)",
+          "pins": "3,4",
+          "min": 0.0,
+          "max": 0.0,
+          "invert": true
+        },
+        {
+          "channel": "D2",
+          "type": "Pantalla TM1637 (6 dígitos)",
+          "var": "Velocidad (km/h)",
+          "pins": "5,6",
+          "min": 0.0,
+          "max": 0.0,
+          "invert": true
+        }
+      ]
+    },
+    {
+      "name": "Botonera3.0",
+      "port": "COM29",
+      "protocol": "KV",
+      "channels": [
+        {
+          "channel": "B1",
+          "type": "LED WS2812 Individual (ON/OFF)",
+          "var": "Tren Aterrizaje (0/1)",
+          "pins": "8,11",
+          "min": 0.5,
+          "max": 2.0,
+          "invert": false
+        }
+      ]
+    },
+    {
+      "name": "Arduino 4",
+      "port": "COM30",
+      "protocol": "KV",
+      "channels": []
+    }
+  ],
+  "button_map": {
+    "1": {
+      "action": "3",
+      "mode": "toggle",
+      "sync_var": ""
+    },
+    "2": {
+      "action": "2",
+      "mode": "toggle",
+      "sync_var": ""
+    },
+    "3": {
+      "action": "1",
+      "mode": "toggle",
+      "sync_var": ""
+    },
+    "4": {
+      "action": "4",
+      "mode": "toggle",
+      "sync_var": ""
+    },
+    "5": {
+      "action": "5",
+      "mode": "toggle",
+      "sync_var": ""
+    },
+    "6": {
+      "action": "6",
+      "mode": "toggle",
+      "sync_var": ""
+    },
+    "11": {
+      "action": "G",
+      "mode": "toggle",
+      "sync_var": ""
+    },
+    "7": {
+      "action": "T",
+      "mode": "toggle",
+      "sync_var": ""
+    },
+    "9": {
+      "action": "7",
+      "mode": "toggle",
+      "sync_var": ""
+    },
+    "10": "ACT:CAM_POV"
+  },
+  "active_profile": "ESP32S3_TFT_13Botones_LED4"
+}

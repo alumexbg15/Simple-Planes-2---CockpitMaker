@@ -1,0 +1,20 @@
+[
+    {"pin": "Pin A0 (PF7)", "activo": false, "funcion": "Libre"},
+    {"pin": "Pin A1 (PF6)", "activo": false, "funcion": "Libre"},
+    {"pin": "Pin A2 (PF5)", "activo": false, "funcion": "Libre"},
+    {"pin": "Pin A3 (PF4)", "activo": false, "funcion": "Libre"},
+    {"pin": "Pin 0 (RX)", "activo": false, "funcion": "Libre"},
+    {"pin": "Pin 1 (TX)", "activo": false, "funcion": "Libre"},
+    {"pin": "Pin 2 (SDA)", "activo": true, "funcion": "Ventilador 2 HW-095 (M2 - IN2)"},
+    {"pin": "Pin 3 (SCL)", "activo": true, "funcion": "Ventilador 3 HW-095 (M3 - ENA/PWM)"},
+    {"pin": "Pin 4 (A6)", "activo": true, "funcion": "Ventilador 2 HW-095 (M2 - IN1)"},
+    {"pin": "Pin 5 (PWM)", "activo": true, "funcion": "Ventilador 1 HW-095 (M1 - ENA/PWM)"},
+    {"pin": "Pin 6 (A7 / PWM)", "activo": true, "funcion": "Ventilador 2 HW-095 (M2 - ENA/PWM)"},
+    {"pin": "Pin 7 (INT4)", "activo": true, "funcion": "Ventilador 1 HW-095 (M1 - IN1)"},
+    {"pin": "Pin 8 (A8)", "activo": true, "funcion": "Ventilador 1 HW-095 (M1 - IN2)"},
+    {"pin": "Pin 9 (A9 / PWM)", "activo": true, "funcion": "Ventilador 4 HW-095 (M4 - ENA/PWM)"},
+    {"pin": "Pin 10 (A10 / PWM)", "activo": true, "funcion": "Ventilador 4 HW-095 (M4 - IN2)"},
+    {"pin": "Pin 14 (MISO)", "activo": true, "funcion": "Ventilador 3 HW-095 (M3 - IN1)"},
+    {"pin": "Pin 15 (SCK)", "activo": true, "funcion": "Ventilador 3 HW-095 (M3 - IN2)"},
+    {"pin": "Pin 16 (MOSI)", "activo": true, "funcion": "Ventilador 4 HW-095 (M4 - IN1)"}
+]

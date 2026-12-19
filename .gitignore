@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# PyInstaller / builds / binarios pesados
+build/
+dist/
+build_sketches/
+*.exe
+*.msi
+*.zip
+
+# Dependencias / caches locales
+NuGet/
+*.log
+*.tmp
+
+# Configuración personal (puertos COM locales)
+config.json
+
+# Archivos de prueba locales
+test_led_button.ino
+
+# Sistema / IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

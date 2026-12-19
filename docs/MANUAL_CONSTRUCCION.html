@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual de Construcción — SP2_CockpitMaker</title>
+<style>
+  :root {
+    --bg: #0f141b;
+    --card: #1a222e;
+    --card-alt: #212b3a;
+    --border: #2b3748;
+    --accent: #2e86de;
+    --success: #27ae60;
+    --warning: #f39c12;
+    --danger: #e74c3c;
+    --text: #ecf0f5;
+    --muted: #9ba8b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+  header {
+    background: linear-gradient(135deg, #162232, #1a222e);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 1.8rem; }
+  header p { margin: 0; color: var(--muted); }
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  nav.toc a {
+    background: var(--card-alt);
+    color: var(--text);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  nav.toc a:hover { background: var(--accent); border-color: var(--accent); }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+  }
+  h2 { margin-top: 0; color: #67b2ff; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  h3 { color: #a7d1ff; margin-top: 22px; }
+  img.photo {
+    width: 100%;
+    max-width: 960px;
+    display: block;
+    margin: 16px auto;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin: 14px 0;
+  }
+  .grid-2 figure {
+    margin: 0;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .grid-2 img { width: 100%; border-radius: 6px; }
+  figcaption { margin-top: 6px; font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.94rem; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+  th { background: var(--card-alt); color: #cbe4ff; }
+  code {
+    background: #111822;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+    color: #8fd3ff;
+  }
+  pre {
+    background: #111822;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    overflow-x: auto;
+    font-family: Consolas, monospace;
+    color: #d6e9ff;
+  }
+  .swatch {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    vertical-align: middle;
+    margin-right: 6px;
+    border: 1px solid #aaa;
+  }
+  .note { border-left: 4px solid var(--accent); background: #152233; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+  .tip { border-left: 4px solid var(--success); background: #13281f; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+  .warn { border-left: 4px solid var(--warning); background: #2b2112; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+  @media print {
+    body { background: #fff; color: #111; }
+    header, section.card, .grid-2 figure { background: #fff; border-color: #ccc; }
+    h2, h3 { color: #0b4f8a; }
+    th { background: #eee; color: #111; }
+    code, pre { background: #f4f4f4; color: #111; }
+    nav.toc { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🛠️ Manual de Construcción — SP2_CockpitMaker</h1>
+    <p>Esquemas eléctricos codificados por color, fotografías, pinouts y verificación técnica para SimplePlanes 2.</p>
+    <nav class="toc">
+      <a href="#colores">🎨 Código de Colores</a>
+      <a href="#parte0">0. Materiales</a>
+      <a href="#parte1">1. Button Box HID</a>
+      <a href="#parte2">2. Telemetría Nano</a>
+      <a href="#parte3">3. TFT Redonda 1.28"</a>
+      <a href="#parte4">4. Botonera Serial</a>
+      <a href="#parte5">5. Caja y Soldadura</a>
+      <a href="#parte6">6. Software y Test</a>
+    </nav>
+  </header>
+
+  <section id="colores" class="card">
+    <h2>🎨 Código de Colores Eléctrico Estándar</h2>
+    <table>
+      <tr><th>Color</th><th>Función Eléctrica</th><th>Dónde se usa</th></tr>
+      <tr><td><span class="swatch" style="background:#181a1e"></span><strong>Negro</strong></td><td><code>GND</code> (Masa común)</td><td>Negativo alimentación, sliders extremo GND, pin central <code>C</code> de encoders, botones, LEDs, servos y masa común de fuentes externas</td></tr>
+      <tr><td><span class="swatch" style="background:#e53935"></span><strong>Rojo</strong></td><td><code>+5V</code> / <code>+3.3V</code> (<code>VCC</code>)</td><td>Positivo alimentación de sliders, tiras LED WS2812, displays TM1637, pantalla TFT y servos</td></tr>
+      <tr><td><span class="swatch" style="background:#fdd835"></span><strong>Amarillo</strong></td><td><strong>Señal Analógica y Datos WS2812</strong></td><td>Cursores centrales de los 4 sliders (<code>A0</code>–<code>A3</code>) y señal de datos <code>DIN</code> de tiras WS2812 (<code>A1/15</code> o <code>D8</code>)</td></tr>
+      <tr><td><span class="swatch" style="background:#2ecc71"></span><strong>Verde</strong></td><td><strong>Encoder Canal A</strong></td><td>Terminal <code>A</code> (CLK) de los 6 encoders (<code>D2, D4, D6, D8, D10, D12</code>)</td></tr>
+      <tr><td><span class="swatch" style="background:#2980ff"></span><strong>Azul</strong></td><td><strong>Encoder Canal B</strong></td><td>Terminal <code>B</code> (DT) de los 6 encoders (<code>D3, D5, D7, D9, D11, D13</code>)</td></tr>
+      <tr><td><span class="swatch" style="background:#ff9800"></span><strong>Naranja / Morado / Cian / Blanco</strong></td><td>Señales Digitales Auxiliares</td><td>Matriz 2×3 (<code>D0/D1</code> filas, <code>A4/A5/D14</code> cols), PWM servo (<code>D9</code>), TM1637 (<code>DIO/CLK</code>), bus SPI TFT y LEDs</td></tr>
+    </table>
+  </section>
+
+  <section id="parte0" class="card">
+    <h2>📦 0. Visión General y Lista de Materiales (BOM)</h2>
+    <img class="photo" src="manual_fotos/01_kit_componentes.jpg" alt="Kit ilustrativo de componentes">
+    <div class="note"><strong>Nota:</strong> La foto superior es ilustrativa del tipo de piezas. La versión completa lleva <strong>6 encoders rotativos</strong> y una tira WS2812 de <strong>15 LEDs</strong>.</div>
+    <table>
+      <tr><th>Módulo</th><th>Componente</th><th>Cant.</th><th>Notas Eléctricas</th></tr>
+      <tr><td><strong>Button Box (Opción A)</strong></td><td>Leonardo R3 o Pro Micro (<code>ATmega32U4</code>), 4× Sliders 10 kΩ (<code>B10K</code>), 6× Encoders EC11 c/SW, 6× Diodos <code>1N4148</code></td><td>1 kit</td><td>4 sliders de 10 kΩ consumen solo ~2 mA a 5V; opcional 4× condensadores <code>100 nF</code></td></tr>
+      <tr><td><strong>Button Box (Opción B)</strong></td><td>11× Switches NO + Tira WS2812 (11 LEDs) + R <code>330 Ω</code></td><td>1 kit</td><td>Consumo LEDs al 66% brillo ~440 mA máx.</td></tr>
+      <tr><td><strong>Telemetría Principal</strong></td><td>Arduino Nano + Tira WS2812 (15 LEDs) + R <code>330 Ω</code> + Cond. <code>470–1000 µF</code> + Servo SG90 + 2× TM1637 (6 dígitos) + LED + R <code>220 Ω</code></td><td>1 kit</td><td>Para motor PWM (<code>M1</code>): MOSFET <code>IRLZ44N</code> + R <code>220 Ω</code> + R <code>10 kΩ</code> + diodo <code>1N4007</code></td></tr>
+      <tr><td><strong>Pantalla Circular</strong></td><td>TFT Redonda 1.28" <code>GC9A01A</code> (240×240 SPI) + Nano</td><td>1 + 1</td><td>Revisar si requiere <code>3.3V</code> y resistencias de <code>1 kΩ</code> en líneas SPI</td></tr>
+      <tr><td><strong>Botonera Serial</strong></td><td>4 pulsadores + 4 LEDs + 4 R <code>220 Ω</code> + Nano/Uno</td><td>1 kit</td><td>Bidireccional <code>BTN:x</code> y <code>B1..B4</code></td></tr>
+    </table>
+  </section>
+
+  <section id="parte1" class="card">
+    <h2>🎛️ 1. Button Box HID (Arduino Leonardo R3 / Pro Micro)</h2>
+    <div class="grid-2">
+      <figure><img src="pinout_leonardo_r3.png" alt="Pinout Leonardo R3"><figcaption>Pinout Arduino Leonardo R3</figcaption></figure>
+      <figure><img src="../sources/graphics/pinout_promicro.png" alt="Pinout Pro Micro"><figcaption>Pinout Arduino Pro Micro</figcaption></figure>
+    </div>
+
+    <h3>Opción A — Paso 1.1: Sliders (A0–A3) y 6 Encoders (D2–D13)</h3>
+    <img class="photo" src="manual_fotos/02_cableado_sliders_encoders.png" alt="Esquema Sliders y Encoders">
+    <div class="tip"><strong>Comprobación eléctrica:</strong> Sliders de <code>10 kΩ</code> lineales: <strong>Rojo</strong> a <code>5V</code>, <strong>Negro</strong> a <code>GND</code>, <strong>Amarillo</strong> (cursor) a <code>A0..A3</code>. Encoders: <strong>Verde</strong> = canal <code>A</code>, <strong>Negro</strong> = pin central <code>C (GND)</code>, <strong>Azul</strong> = canal <code>B</code>.</div>
+
+    <h3>Opción A — Paso 1.2: Matriz 2×3 con Diodos <code>1N4148</code> y Pin ICSP <code>D14</code></h3>
+    <img class="photo" src="manual_fotos/03_matriz_2x3_icsp.png" alt="Esquema Matriz 2x3">
+    <div class="warn"><strong>Polaridad verificada en <code>firmware_leonardo_r3.ino</code>:</strong> Las Columnas (<code>A4, A5, D14</code>) usan <code>INPUT_PULLUP</code> (+5V) y las Filas (<code>D0, D1</code>) pasan a <code>LOW</code> (0V) al escanear. Por ello, la <strong>banda negra (Cátodo) del diodo <code>1N4148</code> debe mirar hacia la FILA (<code>D0/D1</code>)</strong>, y el Ánodo hacia el pulsador/Columna.</div>
+
+    <h3>Opción B — 11 Botones + Tira WS2812 (<code>firmware_11btn_ws2812.ino</code>)</h3>
+    <img class="photo" src="manual_fotos/08_botonera_11btn_ws2812.png" alt="Esquema 11 Botones + WS2812">
+  </section>
+
+  <section id="parte2" class="card">
+    <h2>📡 2. Módulo Principal de Telemetría SP2 (<code>NethTelemetry.ino</code>)</h2>
+    <img class="photo" src="manual_fotos/04_telemetria_nano_modulos.png" alt="Esquema Telemetría Arduino Nano">
+    <table>
+      <tr><th>Canal</th><th>Componente</th><th>Pin(es) Nano</th><th>Conexión y Protecciones</th></tr>
+      <tr><td><code>L1</code></td><td>Tira WS2812 (15 LEDs)</td><td><code>15</code> (<code>A1</code>)</td><td><strong>Rojo</strong> <code>5V</code>, <strong>Negro</strong> <code>GND</code>, <strong>Amarillo</strong> <code>DIN</code> con R <code>330 Ω</code> + cond. <code>470–1000 µF</code></td></tr>
+      <tr><td><code>S1</code></td><td>Micro Servo SG90</td><td><code>D9</code> (PWM)</td><td>Señal (Naranja) a <code>D9</code>; recomendado <strong>Rojo</strong> <code>+5V</code> externo + <strong>Negro</strong> <code>GND</code> común</td></tr>
+      <tr><td><code>M1</code></td><td>Motor / Ventilador PWM</td><td><code>D10</code> (PWM)</td><td><strong>Nunca directo al pin:</strong> MOSFET <code>IRLZ44N</code> + R <code>220 Ω</code> + R <code>10 kΩ</code> + diodo <code>1N4007</code></td></tr>
+      <tr><td><code>B1</code></td><td>LED Indicador</td><td><code>D7</code></td><td><code>D7</code> → R <code>220 Ω</code> → Ánodo (+) → Cátodo (-) a <strong>Negro</strong> <code>GND</code></td></tr>
+      <tr><td><code>D1</code> / <code>D2</code></td><td>2× TM1637 (6 dígitos)</td><td><code>D3,D4</code> / <code>D5,D6</code></td><td><code>VCC</code> <strong>Rojo</strong> <code>5V</code>, <code>GND</code> <strong>Negro</strong> <code>GND</code>, <code>DIO</code> y <code>CLK</code></td></tr>
+    </table>
+  </section>
+
+  <section id="parte3" class="card">
+    <h2>🧭 3. Pantalla TFT Redonda 1.28" (<code>TFT_Redonda_128.ino</code>)</h2>
+    <img class="photo" src="manual_fotos/05_pantalla_tft_redonda.png" alt="Esquema TFT GC9A01A">
+  </section>
+
+  <section id="parte4" class="card">
+    <h2>🔁 4. Botonera Bidireccional Serial (<code>Botonera_Ejemplo.ino</code>)</h2>
+    <img class="photo" src="manual_fotos/07_botonera_serial.png" alt="Esquema Botonera Serial">
+  </section>
+
+  <section id="parte5" class="card">
+    <h2>🧰 5. Montaje de Caja, Panel Frontal y Soldadura Limpia</h2>
+    <img class="photo" src="manual_fotos/06_ensamblaje_final_cockpit.jpg" alt="Ensamblaje final del Cockpit">
+    <ul>
+      <li>Prueba siempre en protoboard antes de soldar en la carcasa definitiva.</li>
+      <li>Usa tubo termorretráctil en todas las patillas expuestas (sliders, diodos, resistencias).</li>
+      <li>Si usas fuentes externas para LEDs o servos, une siempre el <strong>Negro (<code>GND</code>)</strong> con el <code>GND</code> del Arduino.</li>
+    </ul>
+  </section>
+
+  <section id="parte6" class="card">
+    <h2>💻 6. Software, Calibración y Resolución de Problemas</h2>
+    <ol>
+      <li><strong>Inicio &amp; Setup SP2:</strong> Cierra SimplePlanes 2 e instala el plugin + entorno Arduino.</li>
+      <li><strong>Diseñar Circuito &amp; Firmware:</strong> Carga <code>Leonardo_R3</code> para el Button Box completo y graba cada placa desde <em>Firmware Unificado</em>.</li>
+      <li><strong>Pruebas:</strong> Verifica sliders, encoders y matriz en <em>Calibración</em> y prueba el hardware de telemetría con el <em>Simulador de Prueba</em> en <em>Multi-Arduino</em>.</li>
+    </ol>
+    <table>
+      <tr><th>Síntoma</th><th>Causa Probable</th><th>Solución</th></tr>
+      <tr><td>La matriz 2×3 no lee botones</td><td>Diodos <code>1N4148</code> invertidos</td><td>Banda negra (cátodo) hacia <strong>Filas (<code>D0/D1</code>)</strong></td></tr>
+      <tr><td>Error al subir a Nano</td><td>Bootloader antiguo</td><td>Usa <code>Arduino Nano (Old Bootloader)</code></td></tr>
+      <tr><td>WS2812 parpadea erráticamente</td><td>Falta R <code>330 Ω</code> o falta <code>GND</code> común</td><td>Añade <code>330 Ω</code> en cable <strong>Amarillo</strong> y une <strong>Negro</strong> <code>GND</code></td></tr>
+      <tr><td>Servo reinicia el Nano</td><td>Pico de corriente por USB</td><td>Fuente <code>5V</code> externa con <code>GND</code> común</td></tr>
+    </table>
+  </section>
+</div>
+</body>
+</html>

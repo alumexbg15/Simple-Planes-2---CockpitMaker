@@ -1,0 +1,24 @@
+{
+  "arduinos": [
+    {
+      "name": "Pro Micro Ventilador HW-095",
+      "port": "COM1",
+      "protocol": "KV",
+      "channels": [
+        {
+          "channel": "M1",
+          "type": "Ventilador / Motor HW-095 (L298N)",
+          "var": "Velocidad (km/h)",
+          "pins": "5,7,8",
+          "min": 0.0,
+          "max": 500.0,
+          "power_pct": 50.0,
+          "invert": false
+        }
+      ]
+    }
+  ],
+  "button_map": {},
+  "active_profile": "ProMicro_Ventilador_HW095",
+  "btn_led_map": {}
+}

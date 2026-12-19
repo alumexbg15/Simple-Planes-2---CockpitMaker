@@ -1,0 +1,10 @@
+C:\Users\daniel\Desktop\Ecosistema_ButtonBox\sketches_telemetria\NethTelemetryPlugin\obj\Release\NethTelemetry.csproj.AssemblyReference.cache
+C:\Users\daniel\Desktop\Ecosistema_ButtonBox\sketches_telemetria\NethTelemetryPlugin\obj\Release\NethTelemetry.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\daniel\Desktop\Ecosistema_ButtonBox\sketches_telemetria\NethTelemetryPlugin\obj\Release\NethTelemetry.AssemblyInfoInputs.cache
+C:\Users\daniel\Desktop\Ecosistema_ButtonBox\sketches_telemetria\NethTelemetryPlugin\obj\Release\NethTelemetry.AssemblyInfo.cs
+C:\Users\daniel\Desktop\Ecosistema_ButtonBox\sketches_telemetria\NethTelemetryPlugin\obj\Release\NethTelemetry.csproj.CoreCompileInputs.cache
+C:\Users\daniel\Desktop\Ecosistema_ButtonBox\sketches_telemetria\NethTelemetryPlugin\bin\Release\NethTelemetry.deps.json
+C:\Users\daniel\Desktop\Ecosistema_ButtonBox\sketches_telemetria\NethTelemetryPlugin\bin\Release\NethTelemetry.dll
+C:\Users\daniel\Desktop\Ecosistema_ButtonBox\sketches_telemetria\NethTelemetryPlugin\bin\Release\NethTelemetry.pdb
+C:\Users\daniel\Desktop\Ecosistema_ButtonBox\sketches_telemetria\NethTelemetryPlugin\obj\Release\NethTelemetry.dll
+C:\Users\daniel\Desktop\Ecosistema_ButtonBox\sketches_telemetria\NethTelemetryPlugin\obj\Release\NethTelemetry.pdb

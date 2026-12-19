@@ -1,0 +1,82 @@
+[
+    {
+        "pin": "Pin 2 (SDA)",
+        "activo": true,
+        "funcion": "Encoder 1B"
+    },
+    {
+        "pin": "Pin 3 (SCL)",
+        "activo": true,
+        "funcion": "Encoder 1A"
+    },
+    {
+        "pin": "Pin 4",
+        "activo": true,
+        "funcion": "Bot\u00f3n 1"
+    },
+    {
+        "pin": "Pin 5 (PWM)",
+        "activo": false,
+        "funcion": "LED Indicador"
+    },
+    {
+        "pin": "Pin 6 (PWM)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 7",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 8",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 9 (PWM)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 10 (PWM)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 14 (MISO)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 15 (SCK)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin 16 (MOSI)",
+        "activo": false,
+        "funcion": "Libre"
+    },
+    {
+        "pin": "Pin A0 (Pin 18)",
+        "activo": true,
+        "funcion": "Slider 1 (Eje X)"
+    },
+    {
+        "pin": "Pin A1 (Pin 19)",
+        "activo": true,
+        "funcion": "Slider 2 (Eje Y)"
+    },
+    {
+        "pin": "Pin A2 (Pin 20)",
+        "activo": true,
+        "funcion": "Slider 3 (Rx)"
+    },
+    {
+        "pin": "Pin A3 (Pin 21)",
+        "activo": true,
+        "funcion": "Slider 4 (Ry)"
+    }
+]

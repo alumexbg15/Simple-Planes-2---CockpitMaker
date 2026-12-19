@@ -1,0 +1,60 @@
+{
+  "arduinos": [
+    {
+      "name": "Arduino Nano Principal",
+      "port": "COM25",
+      "protocol": "KV",
+      "channels": [
+        {
+          "channel": "L1",
+          "type": "Tira LED (WS2812)",
+          "var": "Altitud AGL (m)",
+          "pins": "15",
+          "min": 5.0,
+          "max": 10.0,
+          "invert": true
+        },
+        {
+          "channel": "S1",
+          "type": "Servo (0-180°)",
+          "var": "Acelerador (%)",
+          "pins": "9",
+          "min": -45.0,
+          "max": 100.0,
+          "invert": false
+        }
+      ]
+    },
+    {
+      "name": "Arduino 2",
+      "port": "COM26",
+      "protocol": "KV",
+      "channels": [
+        {
+          "channel": "D1",
+          "type": "Pantalla TM1637 (6 dígitos)",
+          "var": "Altitud AGL (m)",
+          "pins": "7",
+          "min": 0.5,
+          "max": 1.0,
+          "invert": false
+        },
+        {
+          "channel": "D2",
+          "type": "Pantalla TM1637 (6 dígitos)",
+          "var": "Velocidad (km/h)",
+          "pins": "7",
+          "min": 0.5,
+          "max": 1.0,
+          "invert": false
+        }
+      ]
+    }
+  ],
+  "button_map": {
+    "1": "G",
+    "2": "B",
+    "3": "1",
+    "4": "2"
+  }
+}

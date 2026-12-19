@@ -1,0 +1,82 @@
+[
+    {
+        "pin": "Pin 2 (SDA)",
+        "activo": true,
+        "funcion": "Encoder 1 (Solo Rotor) B"
+    },
+    {
+        "pin": "Pin 3 (SCL)",
+        "activo": true,
+        "funcion": "Encoder 1 (Solo Rotor) A"
+    },
+    {
+        "pin": "Pin 4",
+        "activo": true,
+        "funcion": "Encoder 2 (Completo) Bot\u00f3n"
+    },
+    {
+        "pin": "Pin 5 (PWM)",
+        "activo": true,
+        "funcion": "Encoder 2 (Completo) A"
+    },
+    {
+        "pin": "Pin 6 (PWM)",
+        "activo": true,
+        "funcion": "Encoder 2 (Completo) B"
+    },
+    {
+        "pin": "Pin 7",
+        "activo": true,
+        "funcion": "Encoder 2 (Completo) Bot\u00f3n"
+    },
+    {
+        "pin": "Pin 8",
+        "activo": true,
+        "funcion": "Encoder 3 (Solo Bot\u00f3n) 1"
+    },
+    {
+        "pin": "Pin 9 (PWM)",
+        "activo": true,
+        "funcion": "Encoder 4 (Solo Bot\u00f3n) 2"
+    },
+    {
+        "pin": "Pin 10 (PWM)",
+        "activo": true,
+        "funcion": "Encoder 5 (Completo) A"
+    },
+    {
+        "pin": "Pin 14 (MISO)",
+        "activo": true,
+        "funcion": "Encoder 5 (Completo) B"
+    },
+    {
+        "pin": "Pin 15 (SCK)",
+        "activo": true,
+        "funcion": "Encoder 6 (Solo Rotor) A"
+    },
+    {
+        "pin": "Pin 16 (MOSI)",
+        "activo": true,
+        "funcion": "Encoder 6 (Solo Rotor) B"
+    },
+    {
+        "pin": "Pin A0 (Pin 18)",
+        "activo": true,
+        "funcion": "Slider 1 (Eje X)"
+    },
+    {
+        "pin": "Pin A1 (Pin 19)",
+        "activo": true,
+        "funcion": "Slider 2 (Eje Y)"
+    },
+    {
+        "pin": "Pin A2 (Pin 20)",
+        "activo": true,
+        "funcion": "Slider 3 (Rx)"
+    },
+    {
+        "pin": "Pin A3 (Pin 21)",
+        "activo": true,
+        "funcion": "Slider 4 (Ry)"
+    }
+]
