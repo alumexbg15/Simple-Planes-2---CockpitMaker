@@ -103,6 +103,9 @@ python -m PyInstaller --noconfirm sp2_cockpitmaker_portable.spec
 
 ---
 
-## 📄 Licencia
+## 📄 Licencia (Uso Personal — Prohibido el Uso Comercial)
 
-Distribuido bajo licencia **MIT**. Consulta [LICENSE](LICENSE) para más detalles.
+Este proyecto se distribuye bajo licencia **[Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es)** (ver [LICENSE](LICENSE)):
+
+- ✅ **Permitido:** descargar, usar gratuitamente, estudiar, modificar y compartir mejoras para proyectos personales o educativos, citando a **Alumexbg15** y manteniendo la misma licencia.
+- 🚫 **Prohibido comercializar:** no se permite vender, revender, incluir en productos/kits comerciales ni monetizar este software, sus firmwares o derivados sin autorización expresa por escrito de **Alumexbg15**.
