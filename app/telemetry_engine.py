@@ -134,14 +134,22 @@ TFT_GAUGE_TYPES = {
 }
 
 COCKPIT_VARIABLES = {
-    "Pantalla: Siguiente Modo (Mapa/Giro/Radar/A-G/Pista/Reloj/Cám)": "ACT:SCR_NEXT",
-    "Pantalla: Mapa Navegación": "ACT:SCR_MAP",
-    "Pantalla: Giroscopio / Horizonte (PFD)": "ACT:SCR_PFD",
-    "Pantalla: Radar Táctico": "ACT:SCR_RADAR",
-    "Pantalla: Radar Air-Ground (A-G)": "ACT:SCR_AG",
-    "Pantalla: Pista Aterrizaje (Runway)": "ACT:SCR_RWY",
-    "Pantalla: Reloj / Indicador": "ACT:SCR_GAUGE",
-    "Pantalla: Cámara Avión / Jugador (B/N)": "ACT:SCR_CAM",
+    "Pantalla 1: Siguiente Modo (Mapa/Giro/Radar/A-G/Pista/Reloj/Cám)": "ACT:SCR_NEXT",
+    "Pantalla 1: Mapa Navegación": "ACT:SCR_MAP",
+    "Pantalla 1: Giroscopio / Horizonte (PFD)": "ACT:SCR_PFD",
+    "Pantalla 1: Radar Táctico": "ACT:SCR_RADAR",
+    "Pantalla 1: Radar Air-Ground (A-G)": "ACT:SCR_AG",
+    "Pantalla 1: Pista Aterrizaje (Runway)": "ACT:SCR_RWY",
+    "Pantalla 1: Reloj / Indicador": "ACT:SCR_GAUGE",
+    "Pantalla 1: Cámara Avión / Jugador (B/N)": "ACT:SCR_CAM",
+    "Pantalla 2: Siguiente Modo (Mapa/Giro/Radar/A-G/Pista/Reloj/Cám)": "ACT:SCR2_NEXT",
+    "Pantalla 2: Mapa Navegación": "ACT:SCR2_MAP",
+    "Pantalla 2: Giroscopio / Horizonte (PFD)": "ACT:SCR2_PFD",
+    "Pantalla 2: Radar Táctico": "ACT:SCR2_RADAR",
+    "Pantalla 2: Radar Air-Ground (A-G)": "ACT:SCR2_AG",
+    "Pantalla 2: Pista Aterrizaje (Runway)": "ACT:SCR2_RWY",
+    "Pantalla 2: Reloj / Indicador": "ACT:SCR2_GAUGE",
+    "Pantalla 2: Cámara Avión / Jugador (B/N)": "ACT:SCR2_CAM",
     "Cámara: Siguiente Avión (Mío/Otros)": "ACT:CAM_NEXT",
     "Cámara: Avión Anterior": "ACT:CAM_PREV",
     "Cámara: Cambiar Vista (Orbit/Cola/Cab/Cam1..)": "ACT:CAM_POV",
@@ -568,6 +576,7 @@ class ArduinoWorker:
         self.last_tgts_sent = ""
         self.last_tgts_time = 0.0
         self.last_scr_cmd = ""
+        self.last_scr2_cmd = ""
         self.last_values: dict[str, int] = {}
         self._motor_smooth: dict[str, float] = {}
         self._motor_smooth_ts: dict[str, float] = {}
@@ -779,6 +788,7 @@ class ArduinoWorker:
             self.bmode_sent = False
             self.bled_sent = False
             self.last_scr_cmd = ""
+        self.last_scr2_cmd = ""
         if port_changed:
             self.reconnect()
 
@@ -1079,37 +1089,48 @@ class ArduinoWorker:
         has_cam_screen = any(_tft_nav_mode_id(c.get("type", "")) == 6 for c in cfg.get("channels", []) if c.get("type", "") in TFT_NAV_TYPES)
 
         if fields is None:
-            # Permitir cambiar el modo visual de la pantalla TFT en caliente aunque el juego esté cerrado
+            # Permitir cambiar el modo visual de las pantallas TFT (T1 y T2) en caliente aunque el juego esté cerrado
             conn = self.conn
             if conn and (now - self.open_time) >= 2.2:
-                idle_scr = ""
                 idle_cam_ch = None
                 for ch in cfg.get("channels", []):
                     ct = ch.get("type", "")
+                    is_t2 = str(ch.get("channel", "")).upper() == "T2"
                     if ct in TFT_NAV_TYPES:
                         m_id = _tft_nav_mode_id(ct)
                         z_mpp = float(ch.get("min", 0.0))
                         n_up = int(round(float(ch.get("max", 0.0)))) if m_id == 6 else (1 if float(ch.get("max", 0.0)) >= 0.5 else 0)
-                        idle_scr = f"SCR:{m_id},{z_mpp:.0f},{n_up}\n"
+                        prefix = "SCR2" if is_t2 else "SCR"
+                        idle_scr = f"{prefix}:{m_id},{z_mpp:.0f},{n_up}\n"
                         if m_id == 6:
                             idle_cam_ch = (int(round(z_mpp)), n_up)
-                        break
-                    if ct in TFT_GAUGE_TYPES:
+                        prev_cmd = self.last_scr2_cmd if is_t2 else self.last_scr_cmd
+                        if idle_scr != prev_cmd:
+                            if idle_cam_ch is not None and self.owner_mgr is not None:
+                                with self.owner_mgr.lock:
+                                    self.owner_mgr.cam_player_idx = max(0, idle_cam_ch[0])
+                                    self.owner_mgr.cam_pov_mode = max(0, idle_cam_ch[1])
+                                self.owner_mgr.request_cam_stream(True, force=True)
+                            if self._write_serial(conn, idle_scr.encode(), port):
+                                if is_t2:
+                                    self.last_scr2_cmd = idle_scr
+                                else:
+                                    self.last_scr_cmd = idle_scr
+                    elif ct in TFT_GAUGE_TYPES:
                         g_min = float(ch.get("min", 0.0))
                         g_max = float(ch.get("max", 100.0))
                         if abs(g_max - g_min) < 0.01:
                             g_max = g_min + 100.0
                         lbl = str(ch.get("var", "DATO"))[:24].replace("\n", " ")
-                        idle_scr = f"GAUGE:{g_min:.1f},{g_min:.1f},{g_max:.1f},{lbl}\n"
-                        break
-                if idle_scr and idle_scr != self.last_scr_cmd:
-                    if idle_cam_ch is not None and self.owner_mgr is not None:
-                        with self.owner_mgr.lock:
-                            self.owner_mgr.cam_player_idx = max(0, idle_cam_ch[0])
-                            self.owner_mgr.cam_pov_mode = max(0, idle_cam_ch[1])
-                        self.owner_mgr.request_cam_stream(True, force=True)
-                    if self._write_serial(conn, idle_scr.encode(), port):
-                        self.last_scr_cmd = idle_scr
+                        prefix = "SCR2" if is_t2 else "SCR"
+                        idle_scr = f"{prefix}:3,0,0\nGAUGE:{g_min:.1f},{g_min:.1f},{g_max:.1f},{lbl}\n"
+                        prev_cmd = self.last_scr2_cmd if is_t2 else self.last_scr_cmd
+                        if idle_scr != prev_cmd:
+                            if self._write_serial(conn, idle_scr.encode(), port):
+                                if is_t2:
+                                    self.last_scr2_cmd = idle_scr
+                                else:
+                                    self.last_scr_cmd = idle_scr
                 if has_cam_screen:
                     self._maybe_send_player_cam(conn, port, now)
                 else:
@@ -1125,13 +1146,19 @@ class ArduinoWorker:
             ctype = ch.get("type", "")
             if ctype in TFT_NAV_TYPES:
                 pure_screen_channels.add(ch["channel"])
+                is_t2 = str(ch.get("channel", "")).upper() == "T2"
                 m_id = _tft_nav_mode_id(ctype)
                 z_mpp = float(ch.get("min", 0.0))
                 n_up = int(round(float(ch.get("max", 0.0)))) if m_id == 6 else (1 if float(ch.get("max", 0.0)) >= 0.5 else 0)
-                scr_line = f"SCR:{m_id},{z_mpp:.0f},{n_up}\n"
-                if scr_line != self.last_scr_cmd:
+                prefix = "SCR2" if is_t2 else "SCR"
+                scr_line = f"{prefix}:{m_id},{z_mpp:.0f},{n_up}\n"
+                prev_cmd = self.last_scr2_cmd if is_t2 else self.last_scr_cmd
+                if scr_line != prev_cmd:
                     nav_lines.append(scr_line)
-                    self.last_scr_cmd = scr_line
+                    if is_t2:
+                        self.last_scr2_cmd = scr_line
+                    else:
+                        self.last_scr_cmd = scr_line
                     if m_id == 6 and self.owner_mgr is not None:
                         with self.owner_mgr.lock:
                             self.owner_mgr.cam_player_idx = max(0, int(round(z_mpp)))
@@ -1153,6 +1180,7 @@ class ArduinoWorker:
                 continue
 
             if ctype in TFT_GAUGE_TYPES:
+                is_t2 = str(ch.get("channel", "")).upper() == "T2"
                 var_name = ch.get("var", "Velocidad (km/h)")
                 idx_v, mult_v = _resolve_telemetry_var(var_name, (3, 3.6))
                 raw_v = parse_float(fields, idx_v, mult_v)
@@ -1161,8 +1189,16 @@ class ArduinoWorker:
                 if abs(g_max - g_min) < 0.01:
                     g_max = g_min + 500.0
                 lbl = var_name[:24].replace("\n", " ")
+                prefix = "SCR2" if is_t2 else "SCR"
+                scr_line = f"{prefix}:3,0,0\n"
+                prev_cmd = self.last_scr2_cmd if is_t2 else self.last_scr_cmd
+                if scr_line != prev_cmd:
+                    nav_lines.append(scr_line)
+                    if is_t2:
+                        self.last_scr2_cmd = scr_line
+                    else:
+                        self.last_scr_cmd = scr_line
                 nav_lines.append(f"GAUGE:{raw_v:.1f},{g_min:.1f},{g_max:.1f},{lbl}\n")
-                self.last_scr_cmd = "GAUGE"
                 v_int = int(round(max(-99999, min(999999, raw_v))))
                 vals[ch["channel"]] = v_int
                 ordered_vals.append(v_int)
@@ -1623,6 +1659,13 @@ class TelemetryManager:
             "ACT:SCR_GAUGE": "Pantalla TFT — Reloj / Indicador (Dato)",
             "ACT:SCR_CAM": "Pantalla TFT — Cámara Otro Jugador",
             "ACT:CAM_MAP": "Pantalla TFT — Cámara Otro Jugador",
+            "ACT:SCR2_MAP": "Pantalla TFT — Mapa Navegación",
+            "ACT:SCR2_PFD": "Pantalla TFT — Giroscopio / Horizonte (PFD)",
+            "ACT:SCR2_RADAR": "Pantalla TFT — Radar Táctico",
+            "ACT:SCR2_AG": "Pantalla TFT — Radar Air-Ground (A-G)",
+            "ACT:SCR2_RWY": "Pantalla TFT — Pista Aterrizaje (Runway)",
+            "ACT:SCR2_GAUGE": "Pantalla TFT — Reloj / Indicador (Dato)",
+            "ACT:SCR2_CAM": "Pantalla TFT — Cámara Otro Jugador",
         }
         cmd_map = {
             "ACT:ZOOM_NEXT": "CMD:ZOOM_NEXT",
@@ -1698,7 +1741,8 @@ class TelemetryManager:
                 w.queue_command("CMD:RF_TOGGLE")
             return VARIABLE_CODE_TO_LABEL.get(action_code, action_code)
 
-        if action_code == "ACT:SCR_NEXT" or action_code in direct_mode_map:
+        if action_code in ("ACT:SCR_NEXT", "ACT:SCR2_NEXT") or action_code in direct_mode_map:
+            is_scr2 = action_code.startswith("ACT:SCR2_")
             if action_code == "ACT:CAM_MAP":
                 with self.lock:
                     self.cam_pov_mode = 14
@@ -1708,8 +1752,13 @@ class TelemetryManager:
             for idx, b in enumerate(self.config.get("arduinos", [])):
                 for ch in b.get("channels", []):
                     ct = ch.get("type", "")
+                    ch_id = str(ch.get("channel", "")).upper()
                     if ct in (TFT_NAV_TYPES | TFT_GAUGE_TYPES):
-                        if action_code == "ACT:SCR_NEXT":
+                        if is_scr2 and ch_id != "T2":
+                            continue
+                        if (not is_scr2) and ch_id == "T2":
+                            continue
+                        if action_code in ("ACT:SCR_NEXT", "ACT:SCR2_NEXT"):
                             cur_norm = "Pantalla TFT — Mapa Navegación" if ct == "Mapa Navegación TFT (ESP32 + GC9A01)" else (
                                 "Pantalla TFT — Reloj / Indicador (Dato)" if ct == 'Pantalla TFT Redonda 1.28"' else ct
                             )
@@ -1737,22 +1786,25 @@ class TelemetryManager:
                         pass
             else:
                 scr_id_map = {
-                    "ACT:SCR_MAP": 0,
-                    "ACT:SCR_PFD": 1,
-                    "ACT:SCR_RADAR": 2,
-                    "ACT:SCR_GAUGE": 3,
-                    "ACT:SCR_RWY": 4,
-                    "ACT:SCR_AG": 5,
-                    "ACT:SCR_CAM": 6,
+                    "ACT:SCR_MAP": 0, "ACT:SCR2_MAP": 0,
+                    "ACT:SCR_PFD": 1, "ACT:SCR2_PFD": 1,
+                    "ACT:SCR_RADAR": 2, "ACT:SCR2_RADAR": 2,
+                    "ACT:SCR_GAUGE": 3, "ACT:SCR2_GAUGE": 3,
+                    "ACT:SCR_RWY": 4, "ACT:SCR2_RWY": 4,
+                    "ACT:SCR_AG": 5, "ACT:SCR2_AG": 5,
+                    "ACT:SCR_CAM": 6, "ACT:SCR2_CAM": 6,
                     "ACT:CAM_MAP": 6,
                 }
                 if action_code == "ACT:SCR_NEXT":
                     scr_cmd = "CMD:SCR_NEXT"
+                elif action_code == "ACT:SCR2_NEXT":
+                    scr_cmd = "CMD:SCR2_NEXT"
                 elif action_code == "ACT:CAM_MAP":
                     scr_cmd = "SCR:6,0,14"
                 else:
-                    scr_cmd = f"SCR:{scr_id_map.get(action_code, 0)},0,0"
-                self.request_cam_stream(action_code in ("ACT:SCR_CAM", "ACT:CAM_MAP"), force=True)
+                    pfx = "SCR2" if is_scr2 else "SCR"
+                    scr_cmd = f"{pfx}:{scr_id_map.get(action_code, 0)},0,0"
+                self.request_cam_stream(action_code in ("ACT:SCR_CAM", "ACT:SCR2_CAM", "ACT:CAM_MAP"), force=True)
                 for w in self._tft_workers():
                     w.queue_command(scr_cmd)
             if action_code == "ACT:CAM_MAP":

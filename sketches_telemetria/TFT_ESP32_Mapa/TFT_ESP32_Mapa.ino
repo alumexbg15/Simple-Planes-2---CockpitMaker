@@ -74,6 +74,11 @@
   #define TFT_RST    8
   #define TFT_BLK    7
   #define TFT_SPI_HOST FSPI
+  // Pantalla 2 en bus SPI independiente (HSPI): no requiere pin CS (compatible con TFT 7 pines con R8 pull-down)
+  #define TFT2_SCK_DEFAULT   5
+  #define TFT2_MOSI_DEFAULT  6
+  #define TFT2_CS_DEFAULT   -1
+  #define TFT2_SPI_HOST     HSPI
 #else
   #define TFT_SCK   18
   #define TFT_MOSI  23
@@ -82,6 +87,9 @@
   #define TFT_RST   17
   #define TFT_BLK    4
   #define TFT_SPI_HOST VSPI
+  #define TFT2_SCK_DEFAULT  -1
+  #define TFT2_MOSI_DEFAULT -1
+  #define TFT2_CS_DEFAULT   -1
 #endif
 #define BTN_MODE   0
 
@@ -92,7 +100,19 @@
 #define CY      120
 
 SPIClass tftSPI(TFT_SPI_HOST);
-Adafruit_GC9A01A tft(&tftSPI, TFT_DC, TFT_CS, TFT_RST);
+#if defined(CONFIG_IDF_TARGET_ESP32S3)
+SPIClass tftSPI2(TFT2_SPI_HOST);
+#endif
+Adafruit_GC9A01A tft1(&tftSPI, TFT_DC, TFT_CS, TFT_RST);
+Adafruit_GC9A01A* tft2 = nullptr;
+Adafruit_GC9A01A* g_activeTft = &tft1;
+#define tft (*g_activeTft)
+int g_tft2SckPin = TFT2_SCK_DEFAULT;
+int g_tft2MosiPin = TFT2_MOSI_DEFAULT;
+int g_tft2CsPin = TFT2_CS_DEFAULT;
+bool g_tft2Enabled = false;
+int g_screenMode2 = 1; // SCR_PFD (Giroscopio) por defecto en Pantalla 2
+int g_lastHostMode2 = -1;
 GFXcanvas16* g_band = nullptr;
 
 // Colores RGB565
@@ -400,9 +420,63 @@ static const int g_auxBtnPins[] = { AUX_EXTRA_BTN_PINS };
 static bool g_auxBtnLast[AUX_EXTRA_BTN_COUNT > 0 ? AUX_EXTRA_BTN_COUNT : 1];
 static unsigned long g_auxBtnMs[AUX_EXTRA_BTN_COUNT > 0 ? AUX_EXTRA_BTN_COUNT : 1];
 
+static void reclaimSpiAndCsPins() {
+  tftSPI.begin(TFT_SCK, -1, TFT_MOSI, -1);
+  pinMode(TFT_CS, OUTPUT);
+  digitalWrite(TFT_CS, HIGH);
+  if (g_tft2CsPin > 0) {
+    pinMode(g_tft2CsPin, OUTPUT);
+    digitalWrite(g_tft2CsPin, HIGH);
+  }
+}
+
+static bool ensureTft2(int sck2, int mosi2, int cs2) {
+#if defined(CONFIG_IDF_TARGET_ESP32S3)
+  bool separateBus = (sck2 > 0 && mosi2 > 0 && (sck2 != TFT_SCK || mosi2 != TFT_MOSI));
+  if (!separateBus) {
+    if (cs2 <= 0 || cs2 == TFT_CS || cs2 == TFT_SCK || cs2 == TFT_MOSI || cs2 == TFT_DC || cs2 == TFT_RST || cs2 == TFT_BLK) {
+      return false;
+    }
+  }
+  if (tft2 == nullptr || sck2 != g_tft2SckPin || mosi2 != g_tft2MosiPin || cs2 != g_tft2CsPin) {
+    if (tft2 != nullptr) {
+      delete tft2;
+      tft2 = nullptr;
+    }
+    g_tft2SckPin = sck2;
+    g_tft2MosiPin = mosi2;
+    g_tft2CsPin = cs2;
+    reclaimSpiAndCsPins();
+    if (separateBus) {
+      tftSPI2.end();
+      tftSPI2.begin(g_tft2SckPin, -1, g_tft2MosiPin, -1);
+      // RST = -1 para no resetear TFT 1; CS puede ser -1 (pull-down R8) o un GPIO válido
+      tft2 = new Adafruit_GC9A01A(&tftSPI2, TFT_DC, (g_tft2CsPin > 0) ? g_tft2CsPin : -1, -1);
+      tft2->begin(40000000);
+      tftSPI2.begin(g_tft2SckPin, -1, g_tft2MosiPin, -1);
+    } else {
+      tft2 = new Adafruit_GC9A01A(&tftSPI, TFT_DC, g_tft2CsPin, -1);
+      tft2->begin(40000000);
+    }
+    reclaimSpiAndCsPins();
+    tft2->setRotation(0);
+    tft2->fillScreen(COL_BG);
+    if (g_tft2CsPin > 0) digitalWrite(g_tft2CsPin, HIGH);
+  }
+  g_tft2Enabled = true;
+  return true;
+#else
+  (void)sck2; (void)mosi2; (void)cs2;
+  return false;
+#endif
+}
+
 static bool isPinSafeForAux(int p) {
   if (p <= 0) return false;
   if (p == TFT_SCK || p == TFT_MOSI || p == TFT_CS || p == TFT_DC || p == TFT_RST || p == TFT_BLK || p == BTN_MODE) {
+    return false;
+  }
+  if (p == g_tft2SckPin || p == g_tft2MosiPin || (g_tft2CsPin > 0 && p == g_tft2CsPin)) {
     return false;
   }
 #if defined(CONFIG_IDF_TARGET_ESP32S3)
@@ -605,6 +679,12 @@ static bool parseScreenCmdLine(char* line) {
       g_lastHostMode = g_screenMode;
       return true;
     }
+    if (strcmp(cmd, "SCR2_NEXT") == 0) {
+      ensureTft2(g_tft2SckPin, g_tft2MosiPin, g_tft2CsPin);
+      g_screenMode2 = (g_screenMode2 + 1) % 7;
+      g_lastHostMode2 = g_screenMode2;
+      return true;
+    }
     if (strcmp(cmd, "RF_NEXT") == 0 || strcmp(cmd, "RF_TOGGLE") == 0) {
       if (g_screenMode == SCR_RADAR_AG) {
         g_screenMode = SCR_RADAR;
@@ -658,6 +738,52 @@ static bool parseScreenCmdLine(char* line) {
       return true;
     }
     return false;
+  }
+
+  // Formato: SCR2:<mode>,<zoomMpp_o_pista>,<northUp> (Pantalla TFT 2 independiente)
+  if (strncmp(line, "SCR2:", 5) == 0) {
+    ensureTft2(g_tft2SckPin, g_tft2MosiPin, g_tft2CsPin);
+    char* savePtr = nullptr;
+    char* sm = strtok_r(line + 5, ",", &savePtr);
+    char* sz = strtok_r(nullptr, ",", &savePtr);
+    char* sn = strtok_r(nullptr, ",", &savePtr);
+    bool changed = false;
+    int parsedMode = g_screenMode2;
+    if (sm) {
+      parsedMode = constrain(atoi(sm), 0, 6);
+      if (parsedMode != g_lastHostMode2) {
+        g_lastHostMode2 = parsedMode;
+        g_screenMode2 = parsedMode;
+        if (parsedMode == SCR_RADAR_AG) g_radarFilter = RF_AG;
+        else if (parsedMode == SCR_RADAR && g_radarFilter == RF_AG) g_radarFilter = RF_ALL;
+        changed = true;
+      }
+    }
+    if (sz) {
+      float z = atof(sz);
+      if (parsedMode == SCR_RUNWAY) {
+        int total = countRunways();
+        int req = (int)roundf(z);
+        int wantIdx = (req >= 1 && req <= total) ? (req - 1) : -1;
+        if (wantIdx != g_rwyManualIdx) {
+          g_rwyManualIdx = wantIdx;
+          changed = true;
+        }
+      } else if (z >= 5.0f && z <= 500.0f) {
+        if (fabsf(z - g_customZoomMpp) > 0.5f) {
+          g_customZoomMpp = z;
+          changed = true;
+        }
+      }
+    }
+    if (sn && parsedMode != SCR_RUNWAY) {
+      bool wantHdgUp = (atoi(sn) == 0);
+      if (wantHdgUp != g_headingUp) {
+        g_headingUp = wantHdgUp;
+        changed = true;
+      }
+    }
+    return changed;
   }
 
   // Formato: SCR:<mode>,<zoomMpp_o_pista>,<northUp>
@@ -721,7 +847,7 @@ static bool parseScreenCmdLine(char* line) {
       strncpy(g_gaugeTitle, slbl, sizeof(g_gaugeTitle) - 1);
       g_gaugeTitle[sizeof(g_gaugeTitle) - 1] = '\0';
     }
-    if (g_lastHostMode != SCR_GAUGE) {
+    if (g_screenMode != SCR_GAUGE && g_screenMode2 != SCR_GAUGE) {
       g_lastHostMode = SCR_GAUGE;
       g_screenMode = SCR_GAUGE;
     }
@@ -768,8 +894,10 @@ static bool parseCamLine(char* line) {
     if (g_cam.plyIdx != prevPly || g_cam.pov != prevPov) {
       g_lastCamChromeMs = 0;
     }
-    g_screenMode = SCR_CAM;
-    g_lastHostMode = SCR_CAM;
+    if (g_screenMode != SCR_CAM && g_screenMode2 != SCR_CAM) {
+      g_screenMode = SCR_CAM;
+      g_lastHostMode = SCR_CAM;
+    }
     if (g_camRxBuf != nullptr && w == CAM_W && h == CAM_H) {
       g_camRxRemaining = CAM_FRAME_BYTES + 2;
       g_camRxOffset = 0;
@@ -807,8 +935,10 @@ static bool parseCamLine(char* line) {
     g_cam.isPfdOnly = false;
     g_cam.hasFrame = true;
     g_cam.lastRxMs = millis();
-    g_screenMode = SCR_CAM;
-    g_lastHostMode = SCR_CAM;
+    if (g_screenMode != SCR_CAM && g_screenMode2 != SCR_CAM) {
+      g_screenMode = SCR_CAM;
+      g_lastHostMode = SCR_CAM;
+    }
     return true;
   }
 
@@ -841,8 +971,10 @@ static bool parseCamLine(char* line) {
     g_cam.isPfdOnly = true;
     g_cam.hasFrame = true;
     g_cam.lastRxMs = millis();
-    g_screenMode = SCR_CAM;
-    g_lastHostMode = SCR_CAM;
+    if (g_screenMode != SCR_CAM && g_screenMode2 != SCR_CAM) {
+      g_screenMode = SCR_CAM;
+      g_lastHostMode = SCR_CAM;
+    }
     return true;
   }
   return false;
@@ -967,6 +1099,19 @@ static bool parseAuxLine(char* line) {
           int in2 = m3 ? atoi(m3) : -1;
           attachMotorEsp32(idx, ena, in1, in2);
         }
+        else if (strcmp(k, "T2") == 0) {
+          char tmpT[32];
+          strncpy(tmpT, v, sizeof(tmpT) - 1);
+          tmpT[sizeof(tmpT) - 1] = '\0';
+          char* t1 = strtok(tmpT, ",");
+          char* t2 = t1 ? strtok(nullptr, ",") : nullptr;
+          char* t3 = t2 ? strtok(nullptr, ",") : nullptr;
+          int sck2 = t1 ? atoi(t1) : g_tft2SckPin;
+          int mosi2 = t2 ? atoi(t2) : g_tft2MosiPin;
+          int cs2 = t3 ? atoi(t3) : -1;
+          if (t2) ensureTft2(sck2, mosi2, cs2);
+          else if (t1 && atoi(t1) > 0) ensureTft2(TFT_SCK, TFT_MOSI, atoi(t1));
+        }
         else if (strcmp(k, "L1") == 0) ensureEspWsPin(pin);
         else if (k[0] == 'B') {
           int idx = atoi(k + 1) - 1;
@@ -1061,7 +1206,7 @@ static void initAuxIo() {
   }
   for (int i = 0; i < AUX_EXTRA_BTN_COUNT; i++) {
     int bp = g_auxBtnPins[i];
-    if (bp >= 0 && bp != TFT_SCK && bp != TFT_MOSI && bp != TFT_CS && bp != TFT_DC && bp != TFT_RST && bp != TFT_BLK) {
+    if (bp >= 0 && bp != TFT_SCK && bp != TFT_MOSI && bp != TFT_CS && bp != g_tft2SckPin && bp != g_tft2MosiPin && bp != g_tft2CsPin && bp != TFT_DC && bp != TFT_RST && bp != TFT_BLK) {
       pinMode(bp, INPUT_PULLUP);
       g_auxBtnLast[i] = digitalRead(bp);
       g_auxBtnMs[i] = millis();
@@ -2113,19 +2258,35 @@ static void renderCamScreen() {
   g_lastCamChromeMs = millis();
 }
 
-static void renderCurrentScreen() {
-  if (!g_band) return;
-  if (g_screenMode != SCR_CAM) {
-    g_lastFullScreenMode = g_screenMode;
+static void renderModeOnActiveTft(int mode) {
+  if (mode != SCR_CAM) {
+    g_lastFullScreenMode = mode;
     g_lastCamSubMode = -1;
   }
-  if (g_screenMode == SCR_PFD) renderPfdScreen();
-  else if (g_screenMode == SCR_RADAR) renderMapOrRadar(true);
-  else if (g_screenMode == SCR_RADAR_AG) renderMapOrRadar(true, RF_AG);
-  else if (g_screenMode == SCR_GAUGE) renderGaugeScreen();
-  else if (g_screenMode == SCR_RUNWAY) renderRunwayScreen();
-  else if (g_screenMode == SCR_CAM) renderCamScreen();
+  if (mode == SCR_PFD) renderPfdScreen();
+  else if (mode == SCR_RADAR) renderMapOrRadar(true);
+  else if (mode == SCR_RADAR_AG) renderMapOrRadar(true, RF_AG);
+  else if (mode == SCR_GAUGE) renderGaugeScreen();
+  else if (mode == SCR_RUNWAY) renderRunwayScreen();
+  else if (mode == SCR_CAM) renderCamScreen();
   else renderMapOrRadar(false);
+}
+
+static void renderCurrentScreen() {
+  if (!g_band) return;
+  if (g_tft2CsPin > 0) digitalWrite(g_tft2CsPin, HIGH);
+  digitalWrite(TFT_CS, HIGH);
+  g_activeTft = &tft1;
+  renderModeOnActiveTft(g_screenMode);
+  digitalWrite(TFT_CS, HIGH);
+  if (g_tft2Enabled && tft2 != nullptr) {
+    g_lastFullScreenMode = -1;
+    g_activeTft = tft2;
+    renderModeOnActiveTft(g_screenMode2);
+    if (g_tft2CsPin > 0) digitalWrite(g_tft2CsPin, HIGH);
+    g_lastFullScreenMode = -1;
+    g_activeTft = &tft1;
+  }
 }
 
 static void handleBootButton() {
@@ -2196,10 +2357,15 @@ void setup() {
     digitalWrite(TFT_BLK, HIGH);
   }
 
-  tftSPI.begin(TFT_SCK, -1, TFT_MOSI, TFT_CS);
-  tft.begin(40000000);
-  tft.setRotation(0);
-  tft.fillScreen(COL_BG);
+  reclaimSpiAndCsPins();
+  tft1.begin(40000000);
+  reclaimSpiAndCsPins();
+  tft1.setRotation(0);
+  tft1.fillScreen(COL_BG);
+  digitalWrite(TFT_CS, HIGH);
+  if (TFT2_SCK_DEFAULT > 0 && TFT2_MOSI_DEFAULT > 0) {
+    ensureTft2(TFT2_SCK_DEFAULT, TFT2_MOSI_DEFAULT, TFT2_CS_DEFAULT);
+  }
 
   g_band = new GFXcanvas16(SCR_W, BAND_H);
   if (!g_band || !g_band->getBuffer()) {
