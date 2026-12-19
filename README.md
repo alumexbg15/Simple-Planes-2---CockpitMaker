@@ -103,6 +103,14 @@ python -m PyInstaller --noconfirm sp2_cockpitmaker_portable.spec
 
 ---
 
+## 🙏 Agradecimientos y Créditos
+
+- **[NethLogger](https://github.com/nethereal/NethLogger)** (por **[@nethereal](https://github.com/nethereal)**): un agradecimiento especial a este proyecto, ya que su telemetría para SimplePlanes 2 nos ha ayudado y servido de inspiración/base para hacer posible **SP2_CockpitMaker**.
+- **[BepInEx](https://github.com/BepInEx/BepInEx)**: framework de plugins para juegos Unity.
+- **[ArduinoJoystickLibrary](https://github.com/MHeironimus/ArduinoJoystickLibrary)** (por MHeironimus): librería USB HID para Arduino Leonardo / Pro Micro.
+
+---
+
 ## 📄 Licencia (Uso Personal — Prohibido el Uso Comercial)
 
 Este proyecto se distribuye bajo licencia **[Creative Commons BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es)** (ver [LICENSE](LICENSE)):
