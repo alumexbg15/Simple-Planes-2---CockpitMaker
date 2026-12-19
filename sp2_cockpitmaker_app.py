@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ecosistema Button Box & Telemetría SP2 — Aplicación Unificada.
+SP2_CockpitMaker — Aplicación Unificada de Button Box & Telemetría SimplePlanes 2.
 
 Combina en una única suite de escritorio:
   - Asistente de inicio y configuración automática de SimplePlanes 2 (BepInEx 6 + NethTelemetry)
@@ -32,8 +32,8 @@ ctk.set_appearance_mode("Dark")
 ctk.set_default_color_theme("blue")
 
 
-class EcosistemaUnificadoApp(ctk.CTk):
-    """Ventana principal del Ecosistema Unificado Button Box & Telemetría SP2."""
+class SP2CockpitMakerApp(ctk.CTk):
+    """Ventana principal de SP2_CockpitMaker (Button Box & Telemetría SimplePlanes 2)."""
 
     def __init__(self, cli_port: str | None = None):
         super().__init__()
@@ -531,7 +531,7 @@ def main():
     parser.add_argument("--port", default=None, help="Puerto COM principal de telemetría (ej. COM25)")
     args = parser.parse_args()
 
-    app = EcosistemaUnificadoApp(cli_port=args.port)
+    app = SP2CockpitMakerApp(cli_port=args.port)
     app.mainloop()
 
 

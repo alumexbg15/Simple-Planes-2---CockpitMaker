@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Instalador y Desinstalador gráfico para Ecosistema Button Box & Telemetría SP2.
+Instalador y Desinstalador gráfico para SP2_CockpitMaker (Button Box & Telemetría SP2).
 
 Empaqueta el build --onedir en payload.zip y realiza una instalación completa en Windows:
   - Extracción en %LOCALAPPDATA%\\Ecosistema_ButtonBox_SP2 (o carpeta elegida)

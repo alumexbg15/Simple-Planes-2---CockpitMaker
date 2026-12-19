@@ -4,6 +4,12 @@ Suite de escritorio unificada para diseñar, soldar, programar, calibrar y conec
 
 > Creado por **Alumexbg15**
 
+## ⬇️ Descarga directa para Windows (Sin instalar Python)
+
+👉 **[Descargar SP2_CockpitMaker_Portable.exe (v2.0.0)](https://github.com/alumexbg15/Simple-Planes-2---CockpitMaker/releases/download/v2.0.0/SP2_CockpitMaker_Portable.exe)**
+
+> Es un **ejecutable portátil todo-en-uno**: descárgalo, ponlo en una carpeta (p. ej. `C:\SP2_CockpitMaker\`) y haz doble clic para abrirlo. También puedes verlo en la pestaña **[Releases](https://github.com/alumexbg15/Simple-Planes-2---CockpitMaker/releases/tag/v2.0.0)** a la derecha de GitHub.
+
 ---
 
 ## 📸 Capturas de pantalla
@@ -83,11 +89,11 @@ Suite de escritorio unificada para diseñar, soldar, programar, calibrar y conec
 ### Opción 2 — Ejecutar o compilar desde código fuente
 ```powershell
 pip install -r requirements.txt
-python ecosistema_app.py
+python sp2_cockpitmaker_app.py
 ```
 Para compilar el ejecutable portátil (colocando antes `arduino-cli.exe` en `bin/`):
 ```powershell
-python -m PyInstaller --noconfirm ecosistema_portable.spec
+python -m PyInstaller --noconfirm sp2_cockpitmaker_portable.spec
 ```
 
 ---

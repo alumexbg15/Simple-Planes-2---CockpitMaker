@@ -29,10 +29,10 @@ def make_payload_zip(src_dir: str, out_zip: str) -> None:
 
 def main():
     py = sys.executable
-    run([py, "-m", "PyInstaller", "--noconfirm", "--clean", "ecosistema_onedir.spec"])
+    run([py, "-m", "PyInstaller", "--noconfirm", "--clean", "sp2_cockpitmaker_onedir.spec"])
     make_payload_zip(os.path.join("dist", "SP2_CockpitMaker"), os.path.join("build", "payload.zip"))
     run([py, "-m", "PyInstaller", "--noconfirm", "--clean", "installer.spec"])
-    run([py, "-m", "PyInstaller", "--noconfirm", "--clean", "ecosistema_portable.spec"])
+    run([py, "-m", "PyInstaller", "--noconfirm", "--clean", "sp2_cockpitmaker_portable.spec"])
     print("\n=== COMPILACIÓN COMPLETADA ===")
     for path in [
         os.path.join("dist", "Instalador_SP2_CockpitMaker.exe"),
@@ -67,7 +67,7 @@ def main():
             for folder in ("app", "firmware_presets", "sketches_telemetria", "GamePlugin", "docs"):
                 if os.path.isdir(folder):
                     shutil.copytree(folder, os.path.join(desktop_sp2, folder), dirs_exist_ok=True)
-            for fname in ("ecosistema_app.py", "build_release.py", "installer_app.py"):
+            for fname in ("sp2_cockpitmaker_app.py", "build_release.py", "installer_app.py"):
                 if os.path.isfile(fname):
                     shutil.copy2(fname, os.path.join(desktop_sp2, fname))
             shutil.copytree("dist", os.path.join(desktop_sp2, "dist"), dirs_exist_ok=True)
