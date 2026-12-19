@@ -14,15 +14,20 @@ Suite de escritorio unificada para diseñar, soldar, programar, calibrar y conec
 
 ## 📸 Capturas de pantalla
 
-> *(Guarda tus capturas en `docs/screenshots/` con estos nombres y aparecerán automáticamente aquí)*
-
 | Inicio y Asistente SP2 | Multi-Controlador & Telemetría |
 | :---: | :---: |
 | ![Inicio](docs/screenshots/home.png) | ![Telemetría](docs/screenshots/telemetry.png) |
 
-| Diseñador & Soldadura con Zoom | Calibración de Ejes (EEPROM) |
+| Panel de Luces (Botón → LED WS2812) | Diseñador de Circuito |
 | :---: | :---: |
-| ![Soldadura](docs/screenshots/pinout.png) | ![Calibración](docs/screenshots/calibration.png) |
+| ![Panel de Luces](docs/screenshots/lights.png) | ![Diseñador](docs/screenshots/circuit.png) |
+
+| Plantilla de Soldadura con Zoom | Programador de Firmware Unificado |
+| :---: | :---: |
+| ![Soldadura](docs/screenshots/pinout.png) | ![Firmware](docs/screenshots/firmware.png) |
+
+### Calibración de Ejes en Tiempo Real (EEPROM)
+![Calibración](docs/screenshots/calibration.png)
 
 ---
 
