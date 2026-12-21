@@ -1,4 +1,4 @@
-# ✈️ SP2_CockpitMaker v2.0.0
+# ✈️ Simple Planes2 CockpitMaker v2.0.0
 
 Suite de escritorio unificada para diseñar, soldar, programar, calibrar y conectar **Button Boxes USB HID** y módulos de **telemetría en tiempo real** para **SimplePlanes 2**.
 
@@ -6,9 +6,9 @@ Suite de escritorio unificada para diseñar, soldar, programar, calibrar y conec
 
 ## ⬇️ Descarga directa para Windows (Sin instalar Python)
 
-👉 **[Descargar SP2_CockpitMaker_Portable.exe (v2.0.0)](https://github.com/alumexbg15/Simple-Planes-2---CockpitMaker/releases/download/v2.0.0/SP2_CockpitMaker_Portable.exe)**
+👉 **[Descargar SP2_CockpitMaker_Portable.exe (v2.0.0)](https://github.com/alumexbg15/SimplePlanes2CockpitMaker/releases/download/v2.0.0/SP2_CockpitMaker_Portable.exe)**
 
-> Es un **ejecutable portátil todo-en-uno**: descárgalo, ponlo en una carpeta (p. ej. `C:\SP2_CockpitMaker\`) y haz doble clic para abrirlo. También puedes verlo en la pestaña **[Releases](https://github.com/alumexbg15/Simple-Planes-2---CockpitMaker/releases/tag/v2.0.0)** a la derecha de GitHub.
+> Es un **ejecutable portátil todo-en-uno**: descárgalo, ponlo en una carpeta (p. ej. `C:\SP2_CockpitMaker\`) y haz doble clic para abrirlo. También puedes verlo en la pestaña **[Releases](https://github.com/alumexbg15/SimplePlanes2CockpitMaker/releases/tag/v2.0.0)** a la derecha de GitHub.
 
 ---
 
@@ -105,7 +105,7 @@ python -m PyInstaller --noconfirm sp2_cockpitmaker_portable.spec
 
 ## 🙏 Agradecimientos y Créditos
 
-- **[NethLogger](https://github.com/nethereal/NethLogger)** (por **[@nethereal](https://github.com/nethereal)**): un agradecimiento especial a este proyecto, ya que su telemetría para SimplePlanes 2 nos ha ayudado y servido de inspiración/base para hacer posible **SP2_CockpitMaker**.
+- **[NethLogger](https://github.com/nethereal/NethLogger)** (por **[@nethereal](https://github.com/nethereal)**): un agradecimiento especial a este proyecto, ya que su telemetría para SimplePlanes 2 nos ha ayudado y servido de inspiración/base para hacer posible **Simple Planes2 CockpitMaker**.
 - **[BepInEx](https://github.com/BepInEx/BepInEx)**: framework de plugins para juegos Unity.
 - **[ArduinoJoystickLibrary](https://github.com/MHeironimus/ArduinoJoystickLibrary)** (por MHeironimus): librería USB HID para Arduino Leonardo / Pro Micro.
 

@@ -108,8 +108,8 @@ class SP2CockpitMakerApp(ctk.CTk):
         self.brand_txt.pack(side="left", fill="x", expand=True)
         ctk.CTkLabel(
             self.brand_txt,
-            text="SP2_CockpitMaker",
-            font=ctk.CTkFont(size=14, weight="bold"),
+            text="Simple Planes2\nCockpitMaker",
+            font=ctk.CTkFont(size=13, weight="bold"),
             justify="left",
             text_color=PALETTE["text_primary"],
         ).pack(anchor="w")
