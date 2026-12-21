@@ -4,11 +4,18 @@ Suite de escritorio unificada para diseñar, soldar, programar, calibrar y conec
 
 > Creado por **Alumexbg15**
 
-## ⬇️ Descarga directa para Windows (Sin instalar Python)
+## ⬇️ Descarga e instalación fácil para Windows (Todo-en-uno, sin instalar Python)
 
-👉 **[Descargar SP2_CockpitMaker_Portable.exe (v2.0.0)](https://github.com/alumexbg15/SimplePlanes2CockpitMaker/releases/download/v2.0.0/SP2_CockpitMaker_Portable.exe)**
+Elige la opción que prefieras (ambas incluyen Python, librerías, `arduino-cli`, perfiles y el plugin de SP2):
 
-> Es un **ejecutable portátil todo-en-uno**: descárgalo, ponlo en una carpeta (p. ej. `C:\SP2_CockpitMaker\`) y haz doble clic para abrirlo. También puedes verlo en la pestaña **[Releases](https://github.com/alumexbg15/SimplePlanes2CockpitMaker/releases/tag/v2.0.0)** a la derecha de GitHub.
+1. **Instalador clásico de Windows (Recomendado — crea acceso directo en el Escritorio y Menú Inicio):**  
+   👉 **[Descargar SimplePlanes2CockpitMaker_Setup_v2.0.0.exe](https://github.com/alumexbg15/SimplePlanes2CockpitMaker/releases/download/v2.0.0/SimplePlanes2CockpitMaker_Setup_v2.0.0.exe)**  
+   *(También está incluido dentro de la carpeta [`Ejecutable/`](Ejecutable/) si descargas el repositorio como ZIP).*
+
+2. **Versión portátil (sin instalar, solo doble clic):**  
+   👉 **[Descargar SP2_CockpitMaker_Portable.exe (v2.0.0)](https://github.com/alumexbg15/SimplePlanes2CockpitMaker/releases/download/v2.0.0/SP2_CockpitMaker_Portable.exe)**
+
+> Todos los archivos están disponibles en la pestaña **[Releases](https://github.com/alumexbg15/SimplePlanes2CockpitMaker/releases/tag/v2.0.0)** a la derecha de GitHub.
 
 ---
 
